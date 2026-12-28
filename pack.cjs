@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const base=path.join(__dirname,'dist');
+const read=name=>fs.readFileSync(path.join(base,name),'utf8');
+const data=name=>'data:image/webp;base64,'+fs.readFileSync(path.join(base,'assets',name+'.webp')).toString('base64');
+const assets=Object.fromEntries(['front','earth','horizon','inscription','jian','seal','palm','twins'].map(k=>[k,data(k)]));
+let html=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>');
+html=html.replace(/<link rel="preload".*?>/g,'').replace(/<script src="([a-z]+\.js)"><\/script>/g,(_,name)=>'<script>\n'+read(name)+'\n</script>');
+html=html.replace("'assets/'+key+'.webp'",()=>('('+JSON.stringify({horizon:assets.horizon,earth:assets.earth,twins:assets.twins})+')[key]'));
+html=html.replace(/assets\/(\w+)\.webp/g,(_,key)=>assets[key]);
+html=html.replace(/assets\/(\w+)\.mp3/g,(_,key)=>'data:audio/mpeg;base64,'+fs.readFileSync(path.join(base,'assets',key+'.mp3')).toString('base64'));
+if(html.includes("assets/")||html.includes('src="world.js"')||html.includes('url(undefined)'))throw Error("Unbundled files");
+for(const code of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new Function(code[1]);
+const out=process.argv[2] || 'Jiejie.html';
+fs.writeFileSync(out,html);console.log(out,fs.statSync(out).size);

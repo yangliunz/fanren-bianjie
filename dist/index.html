@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,viewport-fit=cover,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0a161c">
+<meta name="description" content="一名天南低阶修士的边界之战。第一人称同人战斗，闪避、结印、合阵。">
+<title>边界大战 · 守阵 | 天倾版</title>
+<link rel="preload" as="image" href="assets/front.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="cover">
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<filter id="brush" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .946  0 0 0 0 .834  .333 .334 .333 0 0"/></filter>
+<symbol id="i-crest" viewBox="0 0 48 48"><path d="M21 5a19 19 0 1 0 6 0M4 30l10-10 4 3 5-7m3 3 7 8 2-3 9 6M5 34l10-5 4 1 5-4 7 6 4-1 7 3"/><path fill="currentColor" stroke="none" d="M24 0 21 9l2 17 1 10 1-10 2-17zm-8 13 8 2 8-2-8 5zm0 23 8 2 8-2-8 5z"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4.5v-13L7 10zM16 8q4 4 0 8M19 4.8q7 7.2 0 14.4"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4.5v-13L7 10zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M8.3 8.5a3.8 3.8 0 1 1 6.2 2.8Q12 13 12 15"/><circle stroke="none" fill="currentColor" cx="12" cy="19" r="1.15"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+<symbol id="i-sword" viewBox="0 0 24 24"><path d="m4 20 5-5m-3-3 6 6m-4-4L18 4l3-1-1 4-10 9M3 19l2 2m0-8 1-1m5 7 1-1"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 6h16m0 12H4m5-9v5m3-5v6m3-6v3"/></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 1 1 18 0v2M3 12h4v8H5q-2 0-2-2zm18 0h-4v8h2q2 0 2-2z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 10v10h14V10M10 20v-7h4v7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-wing" viewBox="0 0 24 24"><path d="M3 17c10-1 6-10 18-12-2 7-4 12-13 12l-4 3m4-3 6-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6q0 5-8 10-8-5-8-10V6zM12 6l3 5-3 5-3-5z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5l10 7L6 19zm12 0v14"/></symbol>
+<symbol id="i-thunder" viewBox="0 0 24 24"><path d="M15 2 4 14h6l-1 8 11-13h-7z"/></symbol>
+<symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M8 4l4 3 4-3M8 20l4-3 4 3M4 10l3-1-1-4m14 9-3 1 1 4M4 14l3 1-1 4M20 10l-3-1 1-4"/></symbol>
+<symbol id="i-cleave" viewBox="0 0 24 24"><path d="M2 18l7-11 4 6 3-5 6 10H2zm3 3L19 2l-8 16"/></symbol>
+</defs></svg>
+<main id="app">
+<div id="theatre">
+<canvas id="world" aria-label="天南边界战场，拖动环顾，点按施法"></canvas>
+<div id="fallback"></div>
+<canvas id="vfx"></canvas>
+<img id="weapon" src="assets/jian.webp" draggable="false" alt="">
+<img id="palm" src="assets/palm.webp" alt="" draggable="false"><img id="mudra" src="assets/seal.webp" alt="" draggable="false"><div class="vignette"></div><div id="impact"></div>
+</div>
+<section id="cover" aria-label="边界大战">
+<div class="landscape"></div><canvas id="embers"></canvas>
+<div class="heading">
+<h1><img src="assets/inscription.webp" alt="边界大战"><span class="seal" aria-label="同人">同<br>人</span></h1>
+<div class="byline">低阶修士<span></span>第一人称视角</div>
+<label class="nickname">道号 <input id="name" maxlength="10" autocomplete="off" spellcheck="false" value="厉飞雨" placeholder="无名客" aria-label="道号"></label>
+<div class="actions">
+<button class="enter" id="enter"><svg><use href="#i-sword"/></svg>进入战场</button>
+<button class="chap" id="select"><svg><use href="#i-scroll"/></svg>招式演练</button>
+</div>
+</div>
+<div class="foot"><span><svg><use href="#i-head"/></svg>建议佩戴耳机　·　? 查看招式</span><span class="duration">誓师 7 秒　·　守阵 50 秒</span></div>
+</section>
+<header>
+<div class="brand"><svg><use href="#i-crest"/></svg><b>凡人修仙传</b><i></i><span>第 206 集</span></div>
+
+<div class="location">
+<button class="circle" id="home" title="返回首页" aria-label="返回首页"><svg><use href="#i-home"/></svg></button>
+<div class="vitals"><div id="life" aria-label="气血"><b></b><b></b><b></b><span></span></div>
+<div id="energy" role="meter" aria-label="耐力" aria-valuemin="0" aria-valuemax="100"><div></div></div></div>
+</div>
+<nav><button class="circle" id="play" aria-label="暂停" title="暂停 · 空格"><svg><use href="#i-pause"/></svg></button>
+<button class="circle" id="sound" aria-label="关闭声音" title="声音 M"><svg><use href="#i-on"/></svg></button>
+<button class="circle" id="help" aria-label="操作与声音" title="操作与声音 ?"><svg><use href="#i-help"/></svg></button>
+<button class="circle" id="full" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button>
+</nav>
+
+</header>
+<section id="game" aria-label="战场控制">
+<div id="phase"><strong></strong><div><i></i></div></div>
+<div id="caption"></div><div id="notice" role="status"></div>
+<div id="aim"></div>
+<div id="rhythm" aria-hidden="true" hidden><i></i><b id="note0" hidden></b><b id="note1" hidden></b><b id="note2" hidden></b><b id="note3" hidden></b><b id="note4" hidden></b><b id="note5" hidden></b></div>
+<div id="magic">
+<button class="ability" id="thunder" data-key="w" title="引雷 · W"><svg><use href="#i-thunder"/></svg><small>引雷</small><kbd>W</kbd></button>
+<button class="ability" id="ice" data-key="s" title="凝霜 · S"><svg><use href="#i-ice"/></svg><small>凝霜</small><kbd>S</kbd></button>
+<button class="ability" id="strike" data-key="q" title="掐诀 · Q"><svg><use href="#i-sword"/></svg><small>剑诀</small><kbd>Q</kbd></button>
+<button class="ability" id="guard" data-key="e" title="护盾 · E"><svg><use href="#i-shield"/></svg><small>护盾</small><kbd>E</kbd></button>
+</div>
+<div id="dodge">
+<button class="ability" id="break" data-key="x" title="连续两次完美 · 断岳 X"><svg><use href="#i-cleave"/></svg><small id="stock">蓄势</small><kbd>X</kbd></button>
+<button class="ability" id="left" data-key="a" title="向左闪避 · A"><svg><use href="#i-wing"/></svg><small>左闪</small><kbd>A</kbd></button>
+<button class="ability" id="right" data-key="d" title="向右闪避 · D"><svg><use href="#i-wing"/></svg><small>右闪</small><kbd>D</kbd></button>
+</div>
+<button id="cue" aria-live="polite" hidden><span class="ring"><span id="letter"></span></span><strong id="action"></strong><small id="hint"></small></button>
+<div id="feedback"></div>
+<button id="union" hidden><span>双印合阵</span><strong>按住 Q + E</strong><div><i></i><b></b></div><small>或按住此处，在金色区间松手</small></button>
+</section>
+<section id="prologue" hidden>
+<span>天 南 边 界　　 · 　　 阵 前 誓 师</span>
+<strong id="oathText"></strong>
+<button id="skip">跳过誓师　<svg><use href="#i-next"/></svg></button>
+</section>
+<section id="end">
+<div class="report">
+<div class="art"><canvas id="preview" aria-label="战报分享图"></canvas><img id="exported" alt="天南战报" hidden><button id="changeShot"></button></div>
+<div class="endcopy"><div id="chapterName"></div><h2></h2>
+<p></p>
+<div id="grade"><div><b id="score"></b><small> / 100</small></div><strong id="rank"></strong></div>
+<div id="record"></div>
+<label class="nickname">道号 <input id="rename" maxlength="10" autocomplete="off" placeholder="无名客" aria-label="修改战报道号"></label>
+<section class="annals"><div class="headingLine"><b>生平轶事</b><span id="origin"></span></div>
+<div id="verse"></div><div id="bio"></div></section>
+<div class="send"><button id="shareShot">分享战报 ↗</button><button id="saveShot">保存截图 ↓</button><button id="copyLink">复制链接 · fanren.bitfern.nz</button></div>
+<div id="shareNote" role="status"></div>
+<div class="actions"><button class="enter" id="replay"><svg><use href="#i-replay"/></svg><span>重新入阵</span></button><button class="chap" id="back">返回首页</button></div></div>
+</div>
+</section>
+<dialog id="panel">
+<button id="close" class="circle" title="关闭" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+<div id="guide"><h2>阵前要诀</h2>
+<section id="graphics">
+<div><strong>画面设置</strong><button id="autoGraphics">恢复自动</button></div>
+<label>分辨率<select id="resolution"><option value="auto">自适应</option><option value="3">极清 · 100%</option><option value="2">高清 · 86%</option><option value="1">均衡 · 71%</option><option value="0">流畅 · 54%</option></select></label>
+<label>粒子与光效<select id="particles"><option value="auto">自适应</option><option value="2">绚丽</option><option value="1">标准</option><option value="0">精简</option></select></label>
+<small id="performance"></small>
+<label><input id="reduce" type="checkbox">减弱震动与闪光</label>
+</section>
+<p>守住三轮攻势，与同门合阵。上方拍轨从右往左移动。看准金线，跟着鼓点出招。橙色标记表示紧接上一招，空拍要等。精准命中可回耐。断岳无需等待金环，即使硬直中也能救场。</p>
+<div class="keys">
+<div><b>左闪 / 右闪</b><span>A / D 或左右滑动</span></div>
+<div><b>剑诀 / 护盾</b><span>Q / E 或鼠标左右键</span></div>
+<div><b>引雷 / 凝霜</b><span>W 破锁魂阵 / S 封炎狼</span></div>
+<div><b>断岳</b><span>连续两次完美后，按 X 截断来招</span></div>
+<div><b>合阵</b><span>同时按住 Q 和 E，金区松手</span></div>
+<div><b>移动视线 / 回正</b><span>拖动 / F</span></div>
+<div><b>暂停 / 重来</b><span>空格 / R</span></div>
+<div><b>字幕 / 音效</b><span>T / M</span></div>
+</div>
+<p class="fine">横屏时左手闪避、右手施法，也可直接点按金环。最后长按合阵，金区松手。抢招会消耗耐力并造成短暂硬直。三次负伤后需重新入阵。评分由化解 50 分、完美 20 分、最高连击 10 分、合阵 15 分和通关余血 5 分组成。演练模式可反复练习。</p>
+<section id="mixers">
+<div><strong>战场声音</strong><button id="tryVoice">试听　▷</button></div>
+<label>战乐<input type="range" id="music" value="91" aria-label="战乐音量"></label>
+<label>招式<input type="range" id="effects" value="82" aria-label="音效音量"></label>
+<label>同门<input type="range" id="talk" value="98" aria-label="同门音量"></label>
+<label class="cleanAudio"><input type="checkbox" id="cleanAudio">录屏时只留原创音乐与音效</label>
+<select id="voLine" aria-label="选择同门台词"></select>
+<div><button id="voPick">导入录音</button><input hidden type="file" id="voFile" accept="audio/*"><button id="voReset">恢复默认</button></div>
+<small id="voices"></small></section>
+<button class="enter" id="resume">明白了</button>
+</div>
+</dialog>
+<div id="loading" hidden>入阵中…</div>
+</main>
+<script src="world.js"></script>
+<script src="effects.js"></script>
+<script src="orchestra.js"></script>
+<script src="sound.js"></script>
+<audio id="oath" preload="auto" src="assets/oath.mp3"></audio>
+<audio id="chorus" preload="auto" src="assets/chorus.mp3"></audio>
+<audio id="river" preload="auto" src="assets/river.mp3"></audio>
+<script src="chronicle.js"></script>
+<script src="experience.js"></script>
+</body>
+</html>
